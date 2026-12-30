@@ -12,8 +12,8 @@ const imageLightboxClose = document.querySelector(".image-lightbox-close");
 const dialogWhatsapp = document.querySelector(".dialog-whatsapp");
 const contactForm = document.querySelector("#contact-form");
 const whatsappNumber = "554999085234";
-// Arquivos idênticos a outra foto do carrossel
-const duplicatedSlides = new Set(["imagens/caneca-03.webp"]);
+const contactAttendant = document.querySelector("#contact-attendant");
+const dialogAttendant = document.querySelector("#dialog-attendant");
 let selectedFilter = "todos";
 let returnFocusTarget = null;
 let imageLightboxReturnFocusTarget = null;
@@ -21,8 +21,125 @@ let dialogCarouselImages = [];
 let dialogCarouselAlts = [];
 let dialogCarouselIndex = 0;
 
+function enhanceAttendantSelect(select, labelId) {
+  const wrapper = select.closest(".attendant-select");
+  const label = document.querySelector(`#${labelId}`);
+  if (!wrapper || !label || !select.options.length) return;
+
+  const menu = document.createElement("div");
+  menu.id = `${select.id}-options`;
+  menu.className = "attendant-select-options";
+  menu.setAttribute("role", "listbox");
+  menu.setAttribute("aria-labelledby", labelId);
+  menu.setAttribute("aria-hidden", "true");
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "attendant-select-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-controls", menu.id);
+
+  let activeIndex = select.selectedIndex;
+  const options = [...select.options].map((option, index) => {
+    const item = document.createElement("div");
+    item.id = `${select.id}-option-${index}`;
+    item.className = "attendant-select-option";
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", String(index === select.selectedIndex));
+    item.textContent = option.textContent;
+    item.addEventListener("pointermove", () => setActive(index));
+    item.addEventListener("click", () => chooseOption(index));
+    menu.append(item);
+    return item;
+  });
+
+  const setActive = (index) => {
+    activeIndex = (index + options.length) % options.length;
+    options.forEach((option, optionIndex) => {
+      option.classList.toggle("is-active", optionIndex === activeIndex);
+    });
+    trigger.setAttribute("aria-activedescendant", options[activeIndex].id);
+  };
+
+  const close = () => {
+    wrapper.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-hidden", "true");
+    options.forEach((option) => option.classList.remove("is-active"));
+  };
+
+  const open = () => {
+    activeIndex = select.selectedIndex;
+    wrapper.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    menu.setAttribute("aria-hidden", "false");
+    setActive(activeIndex);
+  };
+
+  const syncSelection = () => {
+    const selectedOption = select.options[select.selectedIndex];
+    trigger.textContent = selectedOption.textContent;
+    trigger.setAttribute("aria-label", `${label.textContent.trim()}: ${selectedOption.textContent.trim()}`);
+    options.forEach((option, index) => {
+      option.setAttribute("aria-selected", String(index === select.selectedIndex));
+    });
+  };
+
+  const chooseOption = (index) => {
+    select.selectedIndex = index;
+    syncSelection();
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    close();
+    trigger.focus();
+  };
+
+  trigger.addEventListener("click", () => {
+    if (wrapper.classList.contains("is-open")) close();
+    else open();
+  });
+
+  trigger.addEventListener("keydown", (event) => {
+    const isOpen = wrapper.classList.contains("is-open");
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!isOpen) {
+        open();
+        return;
+      }
+      setActive(activeIndex + (event.key === "ArrowDown" ? 1 : -1));
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      if (!isOpen) open();
+      setActive(event.key === "Home" ? 0 : options.length - 1);
+    } else if (event.key === "Enter" || event.key === " ") {
+      if (isOpen) {
+        event.preventDefault();
+        chooseOption(activeIndex);
+      }
+    } else if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      close();
+    } else if (event.key === "Tab" && isOpen) {
+      close();
+    }
+  });
+
+  select.hidden = true;
+  wrapper.insertBefore(trigger, select);
+  wrapper.insertBefore(menu, select);
+  select.addEventListener("change", syncSelection);
+  document.addEventListener("pointerdown", (event) => {
+    if (!wrapper.contains(event.target)) close();
+  });
+  syncSelection();
+}
+
+enhanceAttendantSelect(contactAttendant, "contact-attendant-label");
+enhanceAttendantSelect(dialogAttendant, "dialog-attendant-label");
+
 document.querySelectorAll(".category-product-photo[data-slides]").forEach((image) => {
-  const slides = image.dataset.slides.split("|").filter((slide) => slide && !duplicatedSlides.has(slide));
+  const slides = image.dataset.slides.split("|").filter((slide) => slide);
   if (slides.length < 2) return;
 
   const slideAlts = image.dataset.slideAlts?.split("|");
@@ -59,14 +176,14 @@ document.querySelectorAll(".category-product-photo[data-slides]").forEach((image
   previousButton.addEventListener("click", () => showSlide(-1));
   nextButton.addEventListener("click", () => showSlide(1));
 
-  // Troca automática a cada 2 s; um toque nas setas reinicia a contagem
+  // Troca automática a cada 3,5 s; um toque nas setas reinicia a contagem
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let timer;
   const restart = () => {
     window.clearInterval(timer);
     timer = window.setInterval(() => {
       if (!document.hidden && !document.querySelector("dialog[open]")) showSlide(1);
-    }, 2000);
+    }, 3500);
   };
   previousButton.addEventListener("click", restart);
   nextButton.addEventListener("click", restart);
@@ -87,12 +204,6 @@ document.querySelectorAll(".category-image-view").forEach((button) => {
 });
 
 imageLightboxClose.addEventListener("click", () => imageLightbox.close());
-imageLightbox.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    event.preventDefault();
-    imageLightbox.close();
-  }
-});
 imageLightbox.addEventListener("click", (event) => {
   if (event.target === imageLightbox) imageLightbox.close();
 });
@@ -139,7 +250,7 @@ contactForm.addEventListener("submit", (event) => {
     `Nome: ${name}`,
     `Telefone: ${phone}`,
     `Mensagem: ${message}`,
-  ].join("\n")));
+  ].join("\n"), contactAttendant.value));
 });
 
 function createProductMessage(productName) {
@@ -150,8 +261,8 @@ function createProductMessage(productName) {
   ].join("\n");
 }
 
-function createWhatsappUrl(message) {
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+function createWhatsappUrl(message, number = whatsappNumber) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 function normalizeText(value) {
@@ -321,7 +432,7 @@ function updateCatalog() {
     const matchesCategory = selectedFilter === "todos" || categories.includes(selectedFilter);
     const matchesSearch = searchTerms.every((term) => matchesSearchTerm(term, productSearchIndex.get(card)));
     const excludedFromCategoryFilter =
-      selectedFilter !== "todos" && card.dataset.excludeFromCategoryFilters === "true";
+      (selectedFilter !== "todos" || searchTerms.length > 0) && card.dataset.excludeFromCategoryFilters === "true";
     const isVisible = matchesCategory && matchesSearch && !excludedFromCategoryFilter;
 
     card.hidden = !isVisible;
@@ -353,7 +464,7 @@ productCards.forEach((card) => {
     createDialogCarousel(card);
     document.querySelector("#dialog-product-name").textContent = productName;
     document.querySelector("#dialog-product-description").textContent = card.dataset.description;
-    dialogWhatsapp.href = createWhatsappUrl(createProductMessage(productName));
+    dialogWhatsapp.href = createWhatsappUrl(createProductMessage(productName), dialogAttendant.value);
     productDialog.showModal();
     document.querySelector(".dialog-close").focus();
   });
@@ -365,7 +476,7 @@ function moveFilterIndicator(button) {
   const buttonRect = button.getBoundingClientRect();
   const inset = 4;
   filterIndicator.style.width = `${buttonRect.width - inset * 2}px`;
-  filterIndicator.style.transform = `translateX(${buttonRect.left - containerRect.left - inset}px)`;
+  filterIndicator.style.transform = `translateX(${buttonRect.left - containerRect.left - 1}px)`;
 }
 
 filterButtons.forEach((button) => {
@@ -430,6 +541,11 @@ productSearch.addEventListener("input", updateCatalog);
     }
   });
 }
+
+dialogAttendant.addEventListener("change", () => {
+  const name = document.querySelector("#dialog-product-name").textContent;
+  dialogWhatsapp.href = createWhatsappUrl(createProductMessage(name), dialogAttendant.value);
+});
 
 document.querySelector(".dialog-close").addEventListener("click", () => productDialog.close());
 productDialog.addEventListener("click", (event) => {
