@@ -3,6 +3,7 @@ const siteNav = document.querySelector(".site-nav");
 const siteHeader = document.querySelector(".site-header");
 const productCards = [...document.querySelectorAll(".product-card")];
 const filterButtons = [...document.querySelectorAll(".filter-button")];
+const filterIndicator = document.querySelector(".filter-indicator");
 const productSearch = document.querySelector("#product-search");
 const productDialog = document.querySelector(".product-dialog");
 const imageLightbox = document.querySelector(".image-lightbox");
@@ -16,6 +17,9 @@ const duplicatedSlides = new Set(["imagens/caneca-03.webp"]);
 let selectedFilter = "todos";
 let returnFocusTarget = null;
 let imageLightboxReturnFocusTarget = null;
+let dialogCarouselImages = [];
+let dialogCarouselAlts = [];
+let dialogCarouselIndex = 0;
 
 document.querySelectorAll(".category-product-photo[data-slides]").forEach((image) => {
   const slides = image.dataset.slides.split("|").filter((slide) => slide && !duplicatedSlides.has(slide));
@@ -55,14 +59,14 @@ document.querySelectorAll(".category-product-photo[data-slides]").forEach((image
   previousButton.addEventListener("click", () => showSlide(-1));
   nextButton.addEventListener("click", () => showSlide(1));
 
-  // Troca automática a cada 4 s; um toque nas setas reinicia a contagem
+  // Troca automática a cada 2 s; um toque nas setas reinicia a contagem
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let timer;
   const restart = () => {
     window.clearInterval(timer);
     timer = window.setInterval(() => {
       if (!document.hidden && !document.querySelector("dialog[open]")) showSlide(1);
-    }, 4000);
+    }, 2000);
   };
   previousButton.addEventListener("click", restart);
   nextButton.addEventListener("click", restart);
@@ -231,6 +235,78 @@ function matchesSearchTerm(term, words) {
   );
 }
 
+function showDialogCarouselImage(index) {
+  if (!dialogCarouselImages.length) return;
+  dialogCarouselIndex = (index + dialogCarouselImages.length) % dialogCarouselImages.length;
+  const dialogImage = document.querySelector("#dialog-product-image");
+  const dialogDots = document.querySelector(".dialog-carousel-dots");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) {
+    dialogImage.animate(
+      [
+        { opacity: 0.25, transform: "translateX(10px) scale(.985)" },
+        { opacity: 1, transform: "translateX(0) scale(1)" },
+      ],
+      { duration: 380, easing: "cubic-bezier(.22,.78,.22,1)" },
+    );
+  }
+  dialogImage.src = dialogCarouselImages[dialogCarouselIndex];
+  dialogImage.alt = dialogCarouselAlts[dialogCarouselIndex] || "";
+
+  dialogDots.querySelectorAll(".dialog-carousel-dot").forEach((dot, dotIndex) => {
+    const isActive = dotIndex === dialogCarouselIndex;
+    dot.classList.toggle("is-active", isActive);
+    dot.setAttribute("aria-current", isActive ? "true" : "false");
+  });
+}
+
+function createDialogCarousel(card) {
+  dialogCarouselImages = card.dataset.images
+    ? card.dataset.images.split("|").filter(Boolean)
+    : [];
+  dialogCarouselAlts = card.dataset.imageAlts
+    ? card.dataset.imageAlts.split("|")
+    : [];
+  dialogCarouselIndex = 0;
+
+  const dialogDots = document.querySelector(".dialog-carousel-dots");
+  dialogDots.replaceChildren();
+
+  const hasMultipleImages = dialogCarouselImages.length > 1;
+  if (hasMultipleImages) {
+    dialogCarouselImages.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dialog-carousel-dot";
+      dot.setAttribute("aria-label", `Mostrar foto ${index + 1}`);
+      dot.addEventListener("click", () => showDialogCarouselImage(index));
+      dialogDots.append(dot);
+    });
+  }
+
+  document.querySelector(".dialog-carousel-previous").hidden = !hasMultipleImages;
+  document.querySelector(".dialog-carousel-next").hidden = !hasMultipleImages;
+  dialogDots.hidden = !hasMultipleImages;
+  showDialogCarouselImage(0);
+}
+
+document.querySelector(".dialog-carousel-previous").addEventListener("click", () => {
+  showDialogCarouselImage(dialogCarouselIndex - 1);
+});
+
+document.querySelector(".dialog-carousel-next").addEventListener("click", () => {
+  showDialogCarouselImage(dialogCarouselIndex + 1);
+});
+
+document.querySelector("#dialog-product-image").addEventListener("click", () => {
+  const dialogImage = document.querySelector("#dialog-product-image");
+  imageLightboxImage.src = dialogImage.currentSrc || dialogImage.src;
+  imageLightboxImage.alt = dialogImage.alt;
+  imageLightboxReturnFocusTarget = dialogImage;
+  imageLightbox.showModal();
+  imageLightboxClose.focus();
+});
+
 function updateCatalog() {
   const searchTerms = normalizeText(productSearch.value.trim())
     .split(/[^a-z0-9]+/)
@@ -273,11 +349,8 @@ productCards.forEach((card) => {
 
   detailsTrigger.addEventListener("click", (event) => {
     const trigger = event.currentTarget;
-    const image = card.querySelector(".product-photo img");
     returnFocusTarget = trigger;
-
-    document.querySelector("#dialog-product-image").src = image.currentSrc || image.src;
-    document.querySelector("#dialog-product-image").alt = image.alt;
+    createDialogCarousel(card);
     document.querySelector("#dialog-product-name").textContent = productName;
     document.querySelector("#dialog-product-description").textContent = card.dataset.description;
     dialogWhatsapp.href = createWhatsappUrl(createProductMessage(productName));
@@ -285,6 +358,15 @@ productCards.forEach((card) => {
     document.querySelector(".dialog-close").focus();
   });
 });
+
+function moveFilterIndicator(button) {
+  if (!filterIndicator) return;
+  const containerRect = filterIndicator.parentElement.getBoundingClientRect();
+  const buttonRect = button.getBoundingClientRect();
+  const inset = 4;
+  filterIndicator.style.width = `${buttonRect.width - inset * 2}px`;
+  filterIndicator.style.transform = `translateX(${buttonRect.left - containerRect.left - inset}px)`;
+}
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -294,11 +376,60 @@ filterButtons.forEach((button) => {
       filterButton.classList.toggle("is-active", isActive);
       filterButton.setAttribute("aria-pressed", String(isActive));
     });
+    moveFilterIndicator(button);
     updateCatalog();
   });
 });
 
+moveFilterIndicator(document.querySelector(".filter-button.is-active"));
+window.addEventListener("resize", () => {
+  moveFilterIndicator(document.querySelector(".filter-button.is-active"));
+}, { passive: true });
+
 productSearch.addEventListener("input", updateCatalog);
+{
+  const catalogSearch = productSearch.closest(".catalog-search");
+  const searchToggle = catalogSearch.querySelector(".catalog-search-toggle");
+  const searchClose = catalogSearch.querySelector(".catalog-search-close");
+
+  const closeCatalogSearch = () => {
+    productSearch.value = "";
+    updateCatalog();
+    catalogSearch.classList.remove("is-expanded");
+    productSearch.blur();
+  };
+
+  searchToggle.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+  });
+
+  searchToggle.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (catalogSearch.classList.contains("is-expanded")) {
+      closeCatalogSearch();
+    } else {
+      catalogSearch.classList.add("is-expanded");
+      window.setTimeout(() => productSearch.focus(), 260);
+    }
+  });
+
+  searchClose.addEventListener("pointerdown", (event) => event.preventDefault());
+  searchClose.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    closeCatalogSearch();
+  });
+
+  productSearch.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      productSearch.value = "";
+      updateCatalog();
+      catalogSearch.classList.remove("is-expanded");
+      productSearch.blur();
+    }
+  });
+}
 
 document.querySelector(".dialog-close").addEventListener("click", () => productDialog.close());
 productDialog.addEventListener("click", (event) => {

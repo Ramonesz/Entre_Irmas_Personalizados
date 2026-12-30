@@ -138,7 +138,7 @@
         <div class="category-grid">
           <article class="category-card">
             <div class="category-image category-image-white-bg">
-              <img class="category-product-photo" src="imagens/caneca-01.webp" data-slides="imagens/caneca-01.webp|imagens/caneca-02-variante.webp|imagens/caneca-02.webp|imagens/caneca-03.webp|imagens/caneca-04.webp|imagens/caneca-05.webp|imagens/caneca-06.webp|imagens/caneca-07.webp" data-slide-alts="Caneca personalizada, foto 1|Caneca personalizada, foto 2|Caneca personalizada, foto 3|Caneca personalizada, foto 4|Caneca personalizada, foto 5|Caneca personalizada, foto 6|Caneca personalizada, foto 7|Caneca personalizada, foto 8" alt="Caneca personalizada, foto 1" aria-live="polite" loading="lazy" />
+              <img class="category-product-photo" src="imagens/caneca-01.webp" data-slides="imagens/caneca-01.webp|imagens/caneca-02.webp|imagens/caneca-03.webp|imagens/caneca-04.webp|imagens/caneca-05.webp|imagens/caneca-06.webp|imagens/caneca-07.webp" data-slide-alts="Caneca personalizada, foto 1|Caneca personalizada, foto 2|Caneca personalizada, foto 3|Caneca personalizada, foto 4|Caneca personalizada, foto 5|Caneca personalizada, foto 6|Caneca personalizada, foto 7" alt="Caneca personalizada, foto 1" aria-live="polite" loading="lazy" />
               <button class="category-image-view" type="button" aria-label="Ampliar imagem: Canecas"></button>
               <span class="image-index">01</span>
               <a class="round-arrow category-whatsapp-link" href="https://wa.me/554999085234?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20as%20canecas%20dispon%C3%ADveis." target="_blank" rel="noopener noreferrer" aria-label="Conheça as canecas pelo WhatsApp">
@@ -190,28 +190,32 @@
 
         <div class="catalog-heading" id="catalogo">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> Um começo para a sua próxima ideia</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Um começo para a seu próximo presente</p>
             <h3>Conheça nosso <em>catálogo.</em></h3>
           </div>
         </div>
 
         <div class="catalog-tools">
           <div class="catalog-filters" role="group" aria-label="Filtrar produtos por categoria">
+            <span class="filter-indicator" aria-hidden="true"></span>
             <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
             <button class="filter-button" type="button" data-filter="canecas" aria-pressed="false">Canecas</button>
             <button class="filter-button" type="button" data-filter="kits" aria-pressed="false">Kits</button>
             <button class="filter-button" type="button" data-filter="personalizados" aria-pressed="false">Personalizados</button>
           </div>
-          <label class="catalog-search">
+          <div class="catalog-search">
             <span class="visually-hidden">Pesquisar produtos</span>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"></circle><path d="m13.2 13.2 4 4"></path></svg>
+            <button class="catalog-search-toggle" type="button" aria-label="Abrir ou fechar pesquisa">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"></circle><path d="m13.2 13.2 4 4"></path></svg>
+            </button>
             <input id="product-search" type="search" placeholder="Produto, ideia ou presente..." autocomplete="off" />
-          </label>
+            <button class="catalog-search-close" type="button" aria-label="Fechar pesquisa">×</button>
+          </div>
         </div>
         <p class="catalog-results" id="catalog-results" aria-live="polite"></p>
 
         <div class="catalog-grid" id="catalog-grid">
-          <article class="product-card" data-category="canecas" data-name="Caneca com inicial" data-description="Caneca de cerâmica personalizada com sua inicial e pequenos detalhes, criada para deixar ainda mais especiais seus momentos de café.">
+          <article class="product-card" data-category="canecas" data-name="Caneca com inicial" data-description="Caneca de cerâmica personalizada com sua inicial e pequenos detalhes, criada para deixar ainda mais especiais seus momentos de café." data-images="imagens/caneca-01.webp|imagens/caneca-02.webp|imagens/caneca-03.webp|imagens/caneca-04.webp" data-image-alts="Caneca com inicial, foto 1|Caneca com inicial, foto 2|Caneca com inicial, foto 3|Caneca com inicial, foto 4">
             <div class="product-photo product-photo-white">
               <img src="imagens/caneca-01.webp" alt="Caneca branca personalizada com inicial dourada e coração" loading="lazy" />
               <span class="product-category">Canecas</span>
@@ -226,7 +230,7 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="canecas" data-name="Caneca com frase" data-description="Caneca de cerâmica personalizada com a frase que você escolher, transformando palavras especiais em parte da sua rotina.">
+          <article class="product-card" data-category="canecas" data-name="Caneca com frase" data-description="Caneca de cerâmica personalizada com a frase que você escolher, transformando palavras especiais em parte da sua rotina." data-images="imagens/caneca-07.webp|imagens/caneca-06.webp|imagens/caneca-05.webp" data-image-alts="Caneca com frase, foto 1|Caneca com frase, foto 2|Caneca com frase, foto 3">
             <div class="product-photo product-photo-phrase">
               <img src="imagens/caneca-07.webp" alt="Caneca personalizada com frase" loading="lazy" />
               <span class="product-category">Canecas</span>
@@ -241,7 +245,7 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="personalizados" data-categories="canecas personalizados" data-name="Caneca personalizada" data-description="Caneca personalizada com arte e detalhes escolhidos para traduzir seu estilo ou celebrar uma ocasião especial.">
+          <article class="product-card" data-category="personalizados" data-categories="canecas personalizados" data-name="Caneca personalizada" data-description="Caneca personalizada com arte e detalhes escolhidos para traduzir seu estilo ou celebrar uma ocasião especial." data-images="imagens/caneca-08.webp" data-image-alts="Caneca personalizada">
             <div class="product-photo product-photo-custom-art">
               <img src="imagens/caneca-08.webp" alt="Caneca personalizada com arte exclusiva" loading="lazy" />
               <span class="product-category">Personalizados</span>
@@ -256,7 +260,7 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="kits" data-name="Kit caneca" data-description="Um presente cuidadosamente composto com caneca e itens selecionados, ideal para surpreender em datas especiais.">
+          <article class="product-card" data-category="kits" data-name="Kit caneca" data-description="Um presente cuidadosamente composto com caneca e itens selecionados, ideal para surpreender em datas especiais." data-images="imagens/kit-01.webp|imagens/kit-02.webp|imagens/kit-04.webp" data-image-alts="Kit caneca, foto 1|Kit caneca, foto 2|Kit caneca, foto 3">
             <div class="product-photo product-photo-kit">
               <img src="imagens/kit-01.webp" alt="Kit para presente personalizado" loading="lazy" />
               <span class="product-category">Kits</span>
@@ -271,7 +275,7 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="personalizados" data-categories="kits personalizados" data-name="Kit personalizado" data-description="Kit montado sob medida para a ocasião, reunindo itens personalizados em uma apresentação especial para presentear.">
+          <article class="product-card" data-category="personalizados" data-categories="kits personalizados" data-name="Kit personalizado" data-description="Kit montado sob medida para a ocasião, reunindo itens personalizados em uma apresentação especial para presentear." data-images="imagens/kit-03.webp" data-image-alts="Kit personalizado">
             <div class="product-photo product-photo-custom-kit">
               <img src="imagens/kit-03.webp" alt="Kit personalizado para presentear" loading="lazy" />
               <span class="product-category">Personalizados</span>
@@ -305,7 +309,12 @@
       </section>
 
       <dialog class="product-dialog" aria-labelledby="dialog-product-name">
-        <div class="dialog-image"><img id="dialog-product-image" alt="" /></div>
+        <div class="dialog-image">
+          <img id="dialog-product-image" alt="" />
+          <button class="dialog-carousel-previous" type="button" aria-label="Foto anterior">‹</button>
+          <button class="dialog-carousel-next" type="button" aria-label="Próxima foto">›</button>
+          <div class="dialog-carousel-dots" aria-label="Selecionar foto"></div>
+        </div>
         <div class="dialog-content">
           <button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
           <h2 id="dialog-product-name"></h2>
@@ -322,7 +331,6 @@
       <section class="manifesto" id="sobre">
         <div class="manifesto-image">
           <img src="imagens/sobre-artesanato.webp" alt="Flores e materiais artesanais preparados com cuidado" loading="lazy" />
-          <span class="manifesto-image-label">com carinho, de irmã para irmã ♡</span>
         </div>
         <div class="manifesto-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Estamos aqui para ajudar</p>
@@ -358,7 +366,7 @@
 
       <section class="instagram-section section-shell" id="instagram">
         <div class="instagram-heading">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Inspiração e novidades</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Redes Sociais</p>
           <h2>Nos acompanhe no <em>Instagram!</em></h2>
           <p>Confira nossas novidades, personalizações e inspirações.</p>
         </div>
@@ -371,7 +379,7 @@
             </svg>
           </div>
           <div class="instagram-card-copy">
-            <span class="instagram-handle">@entree_irmass</span>
+            <a class="instagram-handle" href="https://www.instagram.com/entree_irmass/" target="_blank" rel="noopener noreferrer">@entree_irmass</a>
             <p>Novidades e criações diretamente no perfil oficial da loja.</p>
             <a class="button button-dark" href="https://www.instagram.com/entree_irmass/" target="_blank" rel="noopener noreferrer">
               Visitar Instagram
@@ -394,16 +402,16 @@
             <div class="contact-details">
               <a class="contact-detail" href="https://wa.me/554999085234" target="_blank" rel="noopener noreferrer">
                 <span class="contact-detail-icon" aria-hidden="true"><img src="imagens/icone-whatsapp.png" alt="" width="20" height="20" /></span>
-                <span><small>WhatsApp</small><strong>Gabriela Petry · (49) 9908-5234</strong></span>
+                <span><small>WhatsApp</small><strong>Gabriela Petry · (49) 9908-5234 <span class="contact-city"><svg class="city-location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S5 15.5 5 9.5a7 7 0 1 1 14 0C19 15.5 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Joaçaba – SC</span></strong></span>
               </a>
               <a class="contact-detail" href="https://wa.me/554988661419" target="_blank" rel="noopener noreferrer">
                 <span class="contact-detail-icon" aria-hidden="true"><img src="imagens/icone-whatsapp.png" alt="" width="20" height="20" /></span>
-                <span><small>WhatsApp</small><strong>Bruna Petry · (49) 8866-1419</strong></span>
+                <span><small>WhatsApp</small><strong>Bruna Petry · (49) 8866-1419 <span class="contact-city"><svg class="city-location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S5 15.5 5 9.5a7 7 0 1 1 14 0C19 15.5 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itá – SC</span></strong></span>
               </a>
-              <a class="contact-detail" href="https://www.instagram.com/entree_irmass/" target="_blank" rel="noopener noreferrer">
+              <div class="contact-detail contact-instagram-detail">
                 <span class="contact-detail-icon" aria-hidden="true"><img src="imagens/icone-instagram.png" alt="" width="20" height="20" /></span>
-                <span><small>Instagram</small><strong>@entree_irmass</strong></span>
-              </a>
+                <span><strong><a class="contact-instagram-link" href="https://www.instagram.com/entree_irmass/" target="_blank" rel="noopener noreferrer">@entree_irmass</a></strong></span>
+              </div>
               <div class="contact-detail">
                 <span class="contact-detail-icon" aria-hidden="true">
                   <svg class="location-icon" viewBox="0 0 48 48">
@@ -457,13 +465,13 @@
         <div class="footer-links">
           <span class="footer-label">Encontre a gente</span>
           <a class="footer-social-link" href="https://wa.me/554999085234" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Gabriela Petry, (49) 9908-5234">
-            <img src="imagens/icone-whatsapp.png" alt="" width="20" height="20" /> Gabriela Petry · (49) 9908-5234
+            <img src="imagens/icone-whatsapp.png" alt="" width="20" height="20" /> Gabriela Petry · (49) 9908-5234 • Joaçaba – SC
           </a>
           <a class="footer-social-link" href="https://wa.me/554988661419" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Bruna Petry, (49) 8866-1419">
-            <img src="imagens/icone-whatsapp.png" alt="" width="20" height="20" /> Bruna Petry · (49) 8866-1419
+            <img src="imagens/icone-whatsapp.png" alt="" width="20" height="20" /> Bruna Petry · (49) 8866-1419 • Itá – SC
           </a>
           <a class="footer-social-link" href="https://www.instagram.com/entree_irmass/" target="_blank" rel="noopener noreferrer">
-            <img src="imagens/icone-instagram.png" alt="" width="20" height="20" /> @entree_irmass ↗
+            <img src="imagens/icone-instagram.png" alt="" width="20" height="20" /> @entree_irmass
           </a>
         </div>
         <div class="footer-links">
