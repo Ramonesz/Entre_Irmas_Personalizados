@@ -236,7 +236,7 @@ window.addEventListener("scroll", () => {
   siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
 }, { passive: true });
 
-document.querySelector("#current-year").textContent = new Date().getFullYear();
+document.querySelector("#current-year").textContent = "2027";
 
 // Abre o WhatsApp direto: o envio nativo pode ser barrado pela regra form-action no redirecionamento
 contactForm.addEventListener("submit", (event) => {
